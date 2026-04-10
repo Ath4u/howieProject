@@ -1,16 +1,15 @@
 <script setup>
-import { onMounted, ref } from 'vue';
-import HomePanel from './HomePanel.vue';
-import {findNewAPI} from '@/apis/home';
+import { onMounted, ref } from 'vue'
+import HomePanel from './HomePanel.vue'
+import {findNewAPI} from '@/apis/home'
 
 const newList = ref([])
 
-const getNewList = async()=>{
+const getNewList = async () => {
     const res = await findNewAPI()
     newList.value = res.result
 }
-
-onMounted(()=>{
+onMounted(() => {
     getNewList()
 })
 </script>
