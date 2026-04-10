@@ -12,7 +12,7 @@ const catgoryStore = useCategoryStore()
             </h1>
             <ul class="app-header-nav">
                 <li class="home" v-for="item in catgoryStore.categoryList" :key="item.id">
-                    <RouterLink to="/">{{item.name}}</RouterLink>
+                    <RouterLink :to="`/category/${item.id}`">{{item.name}}</RouterLink>
                 </li>
                 
             </ul>

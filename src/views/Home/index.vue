@@ -14,6 +14,6 @@ import HomeProduct from './components/HomeProduct.vue'
     <HomeNew />
     <HomeHot />
     <HomeProduct />
-    <!-- 插槽测试 -->
+
 
 </template>

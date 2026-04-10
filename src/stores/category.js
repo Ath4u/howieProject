@@ -10,7 +10,7 @@ export const useCategoryStore = defineStore('category', () => {
 //acction 获取导航列表数据
     const getCategory = async () => {
         const res = await getCategoryAPI()
-        console.log(res);
+        console.log(res)
         categoryList.value = res.result
     }
     return { categoryList, getCategory }
