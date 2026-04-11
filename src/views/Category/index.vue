@@ -1,48 +1,10 @@
 <script setup>
-import { getCategoryAPI } from '@/apis/category'
-import { onMounted ,ref ,watch} from 'vue'
-import { useRoute } from 'vue-router'
-import { getBannerAPI } from '@/apis/home'
 import GoodsItem from '../Home/components/GoodsItem.vue'
-import { onBeforeRouteUpdate } from 'vue-router'
+import { useBanner } from './composables/useBanner'
+import { useCategory } from './composables/useCategory'
 
-
-const categoryData = ref({})
-const route = useRoute()
-const getCategory = async (id=route.params.id) => {
-    const res = await getCategoryAPI(
-       id
-    )
-    categoryData.value = res.result
-}
-onMounted(() => {
-    getCategory()
-})
-
-// watch(()=>route.params.id,()=>{
-//     getCategory()
-// })
-
-//路由参数变化的时候可以把分类数据接口重新发送
-onBeforeRouteUpdate((to)=>{
-    console.log("路由变化了")
-    getCategory(to.params.id)
-})
-
-//获得banner
-const bannerList = ref([])
-const getBanner = async () => {
-    const res = await getBannerAPI({
-        distributionSite:'2'
-    })
-    console.log(res)
-    bannerList.value = res.result
-}
-
-onMounted(() => {
-    getBanner()
-})
-
+const { bannerList } = useBanner()
+const { categoryData } = useCategory()
 </script>
 
 <template>
@@ -52,11 +14,11 @@ onMounted(() => {
             <div class="bread-container">
                 <el-breadcrumb separator=">">
                     <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-                    <el-breadcrumb-item>{{categoryData.name}}</el-breadcrumb-item>
+                    <el-breadcrumb-item>{{ categoryData.name }}</el-breadcrumb-item>
                 </el-breadcrumb>
             </div>
             <!-- 轮播图 -->
-             <div class="home-banner">
+            <div class="home-banner">
                 <el-carousel height="500px">
                     <el-carousel-item v-for="item in bannerList" :key="item.id">
                         <img :src="item.imgUrl" alt="">
@@ -88,7 +50,6 @@ onMounted(() => {
 
 
 <style scoped lang="scss">
-
 .top-category {
     h3 {
         font-size: 28px;
@@ -166,11 +127,12 @@ onMounted(() => {
         padding: 25px 0;
     }
 }
+
 .home-banner {
     width: 1240px;
     height: 500px;
-    margin: 0 auto ;
-    
+    margin: 0 auto;
+
 
     img {
         width: 100%;
