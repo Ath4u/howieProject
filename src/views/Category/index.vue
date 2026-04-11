@@ -4,12 +4,14 @@ import { onMounted ,ref ,watch} from 'vue'
 import { useRoute } from 'vue-router'
 import { getBannerAPI } from '@/apis/home'
 import GoodsItem from '../Home/components/GoodsItem.vue'
+import { onBeforeRouteUpdate } from 'vue-router'
+
 
 const categoryData = ref({})
 const route = useRoute()
-const getCategory = async () => {
+const getCategory = async (id=route.params.id) => {
     const res = await getCategoryAPI(
-        route.params.id
+       id
     )
     categoryData.value = res.result
 }
@@ -17,8 +19,14 @@ onMounted(() => {
     getCategory()
 })
 
-watch(()=>route.params.id,()=>{
-    getCategory()
+// watch(()=>route.params.id,()=>{
+//     getCategory()
+// })
+
+//路由参数变化的时候可以把分类数据接口重新发送
+onBeforeRouteUpdate((to)=>{
+    console.log("路由变化了")
+    getCategory(to.params.id)
 })
 
 //获得banner
