@@ -1,4 +1,5 @@
 <script setup>
+import XtxSku from '@/components/XtxSku/index.vue'
 import { getDetail } from '@/apis/detail'
 import { ref ,onMounted} from 'vue'
 import {useRoute} from 'vue-router'
@@ -15,7 +16,10 @@ const getGoods = async () =>{
 onMounted(()=>{
     getGoods()
 })
-
+//sku规格被操作时
+const skuChange = (sku) =>{
+    console.log(sku)
+}
 
 </script>
 
@@ -38,7 +42,7 @@ onMounted(()=>{
                     <div class="goods-info">
                         <div class="media">
                             <!-- 图片预览区 -->
-                            <ImageView  />
+                            <ImageView  :image-list="goods.mainPictures"/>
 
                             <!-- 统计数量 -->
                             <ul class="goods-sales">
@@ -88,7 +92,7 @@ onMounted(()=>{
                                 </dl>
                             </div>
                             <!-- sku组件 -->
-
+                            <XtxSku :goods="goods" @change="skuChange"/>
                             <!-- 数据组件 -->
 
                             <!-- 按钮组件 -->
