@@ -8,13 +8,13 @@ const catgoryStore = useCategoryStore()
     <header class='app-header'>
         <div class="container">
             <h1 class="logo">
-                <RouterLink to="/">小兔鲜</RouterLink>
+                <RouterLink to="/layout">小兔鲜</RouterLink>
             </h1>
             <ul class="app-header-nav">
                 <li class="home" v-for="item in catgoryStore.categoryList" :key="item.id">
-                    <RouterLink active-class="active" :to="`/category/${item.id}`">{{item.name}}</RouterLink>
+                    <RouterLink active-class="active" :to="`/category/${item.id}`">{{ item.name }}</RouterLink>
                 </li>
-                
+
             </ul>
             <div class="search">
                 <i class="iconfont icon-search"></i>
