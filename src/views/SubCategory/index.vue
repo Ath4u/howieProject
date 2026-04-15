@@ -32,9 +32,9 @@ onMounted(() => getGoodsList())
 
 //tab切换回调
 const tabChange = () => {
-   console.log(reqData.value.sortField)
-   reqData.value.page = 1
-   getGoodsList()
+    console.log(reqData.value.sortField)
+    reqData.value.page = 1
+    getGoodsList()
 }
 
 //加载更多
@@ -46,7 +46,7 @@ const load = async () => {
     const res = await getSubCategoryAPI(reqData.value)
     goodList.value = [...goodList.value, ...res.result.items]
     //加载完毕停止监听
-    if (res.result.items.length === 0){
+    if (res.result.items.length === 0) {
         disabled.value = true
     }
 }
@@ -59,7 +59,8 @@ const load = async () => {
         <div class="bread-container">
             <el-breadcrumb separator=">">
                 <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-                <el-breadcrumb-item :to="{ path: `/category/${categoryData.parentId}` }">{{ categoryData.parentName }}
+                <el-breadcrumb-item :to="{ path: `/layout/category/${categoryData.parentId}` }">{{
+                    categoryData.parentName }}
                 </el-breadcrumb-item>
                 <el-breadcrumb-item>{{ categoryData.name }}</el-breadcrumb-item>
             </el-breadcrumb>

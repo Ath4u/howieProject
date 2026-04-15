@@ -1,22 +1,22 @@
 <script setup>
 
 import { getDetail } from '@/apis/detail'
-import { ref ,onMounted} from 'vue'
-import {useRoute} from 'vue-router'
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import DetailHot from './components/DetailHot.vue'
 
 const goods = ref({})
 const route = useRoute()
-const getGoods = async () =>{
+const getGoods = async () => {
     const res = await getDetail(route.params.id)
     goods.value = res.result
 }
 
-onMounted(()=>{
+onMounted(() => {
     getGoods()
 })
 //sku规格被操作时
-const skuChange = (sku) =>{
+const skuChange = (sku) => {
     console.log(sku)
 }
 
@@ -28,11 +28,13 @@ const skuChange = (sku) =>{
             <div class="bread-container">
                 <el-breadcrumb separator=">">
                     <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-                    <el-breadcrumb-item :to="{ path: `/category/${goods.categories[1].id}` }">{{goods.categories[1].name}}
+                    <el-breadcrumb-item
+                        :to="{ path: `/layout/category/${goods.categories[1].id}` }">{{ goods.categories[1].name }}
                     </el-breadcrumb-item>
-                    <el-breadcrumb-item :to="{ path: `/category/sub/${goods.categories[0].id}` }">{{goods.categories[0].name}}
+                    <el-breadcrumb-item
+                        :to="{ path: `/layout/category/sub/${goods.categories[0].id}` }">{{ goods.categories[0].name }}
                     </el-breadcrumb-item>
-                    <el-breadcrumb-item>{{goods.name}}</el-breadcrumb-item>
+                    <el-breadcrumb-item>{{ goods.name }}</el-breadcrumb-item>
                 </el-breadcrumb>
             </div>
             <!-- 商品信息 -->
@@ -41,39 +43,39 @@ const skuChange = (sku) =>{
                     <div class="goods-info">
                         <div class="media">
                             <!-- 图片预览区 -->
-                            <XtxImageView  :image-list="goods.mainPictures"/>
+                            <XtxImageView :image-list="goods.mainPictures" />
 
                             <!-- 统计数量 -->
                             <ul class="goods-sales">
                                 <li>
                                     <p>销量人气</p>
-                                    <p> {{goods.salesCount}}+ </p>
+                                    <p> {{ goods.salesCount }}+ </p>
                                     <p><i class="iconfont icon-task-filling"></i>销量人气</p>
                                 </li>
                                 <li>
                                     <p>商品评价</p>
-                                    <p>{{goods.commentCount}}+ </p>
+                                    <p>{{ goods.commentCount }}+ </p>
                                     <p><i class="iconfont icon-comment-filling"></i>查看评价</p>
                                 </li>
                                 <li>
                                     <p>收藏人气</p>
-                                    <p>{{goods.collectCount}}+ </p>
+                                    <p>{{ goods.collectCount }}+ </p>
                                     <p><i class="iconfont icon-favorite-filling"></i>收藏商品</p>
                                 </li>
                                 <li>
                                     <p>品牌信息</p>
-                                    <p>{{goods.brand?.name}}</p>
+                                    <p>{{ goods.brand?.name }}</p>
                                     <p><i class="iconfont icon-dynamic-filling"></i>品牌主页</p>
                                 </li>
                             </ul>
                         </div>
                         <div class="spec">
                             <!-- 商品信息区 -->
-                            <p class="g-name"> {{goods.name}} </p>
-                            <p class="g-desc"> {{goods.desc}}  </p>
+                            <p class="g-name"> {{ goods.name }} </p>
+                            <p class="g-desc"> {{ goods.desc }} </p>
                             <p class="g-price">
-                                <span>{{goods.oldPrice}}</span>
-                                <span> {{goods.price}}</span>
+                                <span>{{ goods.oldPrice }}</span>
+                                <span> {{ goods.price }}</span>
                             </p>
                             <div class="g-service">
                                 <dl>
@@ -91,7 +93,7 @@ const skuChange = (sku) =>{
                                 </dl>
                             </div>
                             <!-- sku组件 -->
-                            <XtxSku :goods="goods" @change="skuChange"/>
+                            <XtxSku :goods="goods" @change="skuChange" />
                             <!-- 数据组件 -->
 
                             <!-- 按钮组件 -->
@@ -114,7 +116,7 @@ const skuChange = (sku) =>{
                                     <!-- 属性 -->
                                     <ul class="attrs">
                                         <li v-for="item in goods.details.properties" :key="item.value">
-                                            <span class="dt">{{item.name}}</span>
+                                            <span class="dt">{{ item.name }}</span>
                                             <span class="dd">{{ item.value }}</span>
                                         </li>
                                     </ul>
